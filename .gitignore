@@ -1,0 +1,15 @@
+# Ignore everything inside FPS game
+/FPS game/*
+
+# Allow your scripts
+!/FPS game/Assets/
+/FPS game/Assets/*
+!/FPS game/Assets/Scripts/
+/FPS game/Assets/Scripts/**
+
+# Unity generated files
+**/Library/
+**/Temp/
+**/Obj/
+**/Logs/
+**/UserSettings/
