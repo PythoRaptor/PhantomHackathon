@@ -1,11 +1,15 @@
 # Ignore everything inside FPS game
 /FPS game/*
 
-# Allow your scripts
+# Allow Assets folder
 !/FPS game/Assets/
+
+# Ignore everything inside Assets
 /FPS game/Assets/*
+
+# Allow Scripts folder and its contents
 !/FPS game/Assets/Scripts/
-/FPS game/Assets/Scripts/**
+!/FPS game/Assets/Scripts/**
 
 # Unity generated files
 **/Library/
