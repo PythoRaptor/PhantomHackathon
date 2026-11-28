@@ -46,38 +46,52 @@ public class Gun : MonoBehaviour
     }
 
 
-    IEnumerator Reload()
+   IEnumerator Reload()
+{
+    isReloading = true;
+
+    Quaternion targetRotation = Quaternion.Euler(
+        initialRotation.eulerAngles + reloadRotationOffset
+    );
+
+    float halfReload = reloadTime / 2f;
+    float t = 0f;
+
+    // Rotate gun into reload position
+    while (t < halfReload)
     {
-        isReloading = true;
+        t += Time.deltaTime;
 
-        Quaternion targetRotation = Quaternion.Euler(initialRotation.eulerAngles + reloadRotationOffset);
-        float halfReload = reloadTime / 2f;
-        float t = 0f;
+        transform.localRotation = Quaternion.Slerp(
+            initialRotation,
+            targetRotation,
+            t / halfReload
+        );
 
-
-        while (t < halfReload)
-        {
-            t += Time.deltaTime;
-            transform.localRotation = Quaternion.Slerp(targetRotation, initialRotation, t / halfReload);
-            yield return null;
-
-        }
-
-
-        t = 0f;
-
-
-        while (t < halfReload)
-        {
-            t += Time.deltaTime;
-            transform.localRotation = Quaternion.Slerp(targetRotation, initialRotation, t / halfReload);
-            yield return null;
-        }
-
-
-        currentAmmo = magSize;
-        isReloading = false;
+        yield return null;
     }
+
+    t = 0f;
+
+    // Rotate gun back to original position
+    while (t < halfReload)
+    {
+        t += Time.deltaTime;
+
+        transform.localRotation = Quaternion.Slerp(
+            targetRotation,
+            initialRotation,
+            t / halfReload
+        );
+
+        yield return null;
+    }
+
+    transform.localRotation = initialRotation;
+
+    currentAmmo = magSize;
+    isReloading = false;
+}
 
 
 
