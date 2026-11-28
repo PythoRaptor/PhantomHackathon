@@ -13,7 +13,7 @@ public class Bullet : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        rb.linearVelocity = -transform.up * speed;
+        rb.linearVelocity = transform.up * speed;
         Destroy(gameObject, lifeTime);
     }
 
