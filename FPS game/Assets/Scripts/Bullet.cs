@@ -1,24 +1,26 @@
+
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-
     public float speed = 15f;
-    public float lifeTime =3f;
-
+    public float lifeTime = 3f;
 
     private Rigidbody rb;
 
-    
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        rb.linearVelocity = transform.up * speed;
+
+        rb.useGravity = false;
+        rb.linearVelocity = transform.forward * speed;
+
         Destroy(gameObject, lifeTime);
     }
 
-    private void OnCollisionEnter(Collision collision)
+    void OnCollisionEnter(Collision collision)
     {
+        Debug.Log("Bullet collided with: " + collision.gameObject.name);
         Destroy(gameObject);
     }
 }

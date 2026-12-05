@@ -38,7 +38,13 @@ public class Gun : MonoBehaviour
         nextTimeToFire = Time.time + fireRate;
         currentAmmo--;
 
-        Instantiate(bullet, bulletSpawnPoint.position, bulletSpawnPoint.rotation);
+Vector3 shootDirection = bulletSpawnPoint.forward;
+
+Instantiate(
+    bullet,
+    bulletSpawnPoint.position,
+    Quaternion.LookRotation(shootDirection, bulletSpawnPoint.up)
+);
 
 
 
@@ -46,7 +52,7 @@ public class Gun : MonoBehaviour
     }
 
 
-   IEnumerator Reload()
+    IEnumerator Reload()
 {
     isReloading = true;
 
@@ -92,7 +98,6 @@ public class Gun : MonoBehaviour
     currentAmmo = magSize;
     isReloading = false;
 }
-
 
 
     public void TryReload()
