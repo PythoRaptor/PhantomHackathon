@@ -43,17 +43,20 @@
     <UnityVersion>6000.3.11f1</UnityVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Analyzer Include="C:\Users\yatha\.vscode\extensions\visualstudiotoolsforunity.vstuc-1.3.2\Analyzers\Microsoft.Unity.Analyzers.dll" />
+    <Analyzer Include="C:\Users\yatha\.vscode\extensions\visualstudiotoolsforunity.vstuc-1.3.3\Analyzers\Microsoft.Unity.Analyzers.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.11f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.SourceGenerators.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.11f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.11f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\BK_AlchemistHouse\Scripts\FreeCamera.cs" />
+    <Compile Include="Assets\BK_AlchemistHouse\MyScripts\PlayerInteraction.cs" />
+    <Compile Include="Assets\BK_AlchemistHouse\MyScripts\FreeCamera.cs" />
+    <Compile Include="Assets\BK_AlchemistHouse\MyScripts\VolumetricLight.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
     <Compile Include="Assets\Game Assets\Clock\Clock.cs" />
-    <Compile Include="Assets\BK_AlchemistHouse\Scripts\VolumetricLightRenderer.cs" />
-    <Compile Include="Assets\BK_AlchemistHouse\Scripts\VolumetricLight.cs" />
+    <Compile Include="Assets\BK_AlchemistHouse\MyScripts\UIManager.cs" />
+    <Compile Include="Assets\BK_AlchemistHouse\MyScripts\Item.cs" />
+    <Compile Include="Assets\BK_AlchemistHouse\MyScripts\VolumetricLightRenderer.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
